@@ -16,6 +16,7 @@ const bad = await page.evaluate(async () => {
     for (const t of Object.keys(T.TONES)) { const v = T.toneVars(d.color, t); for (const [a, b] of [["--i", "--b"], ["--m", "--b"], ["--o", "--p"]]) if (T.contrast(v[a], v[b]) < 4.5) bad.push(`${k} #${i}: ${t} ${a} contrast`); }
     for (const w of [1280, 768, 390, 340]) { const [h, r] = mount(d, w), R = h.getBoundingClientRect().right;
       for (const e of r.querySelectorAll("h1,h2,h3,p,a,dd,dt,.name,.x,summary")) { if (e.closest(".strip .g,dialog") || e.matches(".name") && !real[d.type]) continue; const g = document.createRange(); g.selectNodeContents(e); const b = g.getBoundingClientRect(); if (b.width && b.right > R + 1) bad.push(`${k} #${i} @${w}: ${e.tagName} overflows`); }
+      const H1 = r.querySelector("h1"); if (H1 && real[d.type]) { const c = document.createElement("canvas").getContext("2d"), z = getComputedStyle(H1); c.font = `${z.fontWeight} ${z.fontSize} ${z.fontFamily}`; const t = z.textTransform === "uppercase" ? H1.textContent.toUpperCase() : H1.textContent, m = Math.max(...t.split(/\s+/).map(x => c.measureText(x).width + x.length * parseFloat(z.letterSpacing || 0))); if (m > H1.clientWidth + 2) bad.push(`${k} #${i} @${w}: a headline word is cut in two`); }
       if (!i) { const m = T.measure(r), c = T.compare(m, m); if (c.f.length) bad.push(k + ": does not match itself"); const x = structuredClone(m); x.s[1].t[0].x += 200; if (!T.compare(m, x).f.length) bad.push(k + ": moved text not caught"); }
       h.remove(); }
   }
