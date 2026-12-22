@@ -1,0 +1,10 @@
+{
+  "name": "tracework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Draw a web page in your browser, hand it to an AI coding tool, then check that what was built is what you drew.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": { "test": "node tests/test.mjs" },
+  "devDependencies": { "playwright": "^1.63.0" }
+}
