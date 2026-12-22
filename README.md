@@ -2,8 +2,6 @@
 
 # Tracework
 
-**[Open Tracework](https://j3nrick.github.io/tracework/)**
-
 Draw a web page in your browser. Hand it to an AI coding tool, or skip the AI and use the finished page. Then check that what was built is what you drew.
 
 You trace the outline; the build fills it in.
@@ -14,7 +12,7 @@ You trace the outline; the build fills it in.
 
 ## Use it
 
-Use the link above, or download this folder and open `index.html`. There is no install, account or build step. Your page is saved in your browser.
+Download this folder and open `index.html`. There is no install, account or build step. Your page is saved in your browser.
 
 1. **Pages**: start from one of twelve pages, or open a saved design.
 2. **Click any words** on the page to change them. Arrow keys switch the layout of the selected section.
