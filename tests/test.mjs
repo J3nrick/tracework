@@ -10,8 +10,8 @@ const bad = await page.evaluate(async () => {
   const link = document.createElement("link"); link.rel = "stylesheet"; link.href = T.fontURL(Object.keys(T.TYPES)); document.head.append(link); await new Promise(r => { link.onload = link.onerror = r; setTimeout(r, 8000); });
   const real = {}; for (const [k, t] of Object.entries(T.TYPES)) real[k] = (await document.fonts.load(`${t[1]} 40px "${t[0]}"`).catch(() => [])).length > 0;
   const mount = (d, w) => { const h = document.createElement("div"); h.style.width = w + "px"; off.append(h); const r = h.attachShadow({ mode: "open" }); r.innerHTML = `<style>:host{display:block}.cq{container-type:inline-size}${T.canvasCSS(d)}</style><div class="cq"><div class="pg">${T.bodyHTML(d, {})}</div></div>`; return [h, r]; };
-  for (const [k, s] of Object.entries(TraceworkStarters)) for (let i = 0; i < 20; i++) {
-    const d = i ? T.remix(T.clean(s.d), i * 77 + 3) : T.clean(s.d), ids = d.sections.flatMap(x => [x.id, ...(x.items || []).map(y => y.id)]);
+  for (const [k, s] of Object.entries(TraceworkStarters)) for (let i = 0; i < 20 + Object.keys(T.LOOKS).length; i++) {
+    const base = T.clean(s.d), d = i >= 20 ? T.applyLook(base, Object.keys(T.LOOKS)[i - 20]) : i ? T.remix(base, i * 77 + 3) : base, ids = d.sections.flatMap(x => [x.id, ...(x.items || []).map(y => y.id)]);
     if (new Set(ids).size !== ids.length || ids.some(x => !x)) bad.push(k + ": repeated or missing id");
     for (const t of Object.keys(T.TONES)) { const v = T.toneVars(d.color, t); for (const [a, b] of [["--i", "--b"], ["--m", "--b"], ["--o", "--p"]]) if (T.contrast(v[a], v[b]) < 4.5) bad.push(`${k} #${i}: ${t} ${a} contrast`); }
     for (const w of [1280, 768, 390, 340]) { const [h, r] = mount(d, w), R = h.getBoundingClientRect().right;
@@ -21,4 +21,4 @@ const bad = await page.evaluate(async () => {
   }
   return bad;
 });
-const all = [...errors, ...bad]; console.log(all.length ? all.join("\n") : "560 renders: no overflow, no weak contrast, checker works."); process.exit(all.length ? 1 : 0);
+const all = [...errors, ...bad]; console.log(all.length ? all.join("\n") : "2,304 renders: no overflow, no weak contrast, checker works."); process.exit(all.length ? 1 : 0);

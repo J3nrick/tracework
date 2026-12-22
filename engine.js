@@ -34,18 +34,18 @@ const PALETTES = {
 };
 /* display, weight, tracking em, upper, body, size factor, width factor */
 const TYPES = {
-  young: ["Young Serif", 400, -.015, 0, "Instrument Sans", .94, 1.62],
-  anton: ["Anton", 400, 0, 1, "Archivo", 1.2, 2],
-  gloock: ["Gloock", 400, -.01, 0, "Karla", 1, 1.65],
-  unbounded: ["Unbounded", 600, -.03, 0, "Figtree", .74, 1.2],
-  familjen: ["Familjen Grotesk", 700, -.03, 0, "Familjen Grotesk", 1.05, 1.75],
-  shoulders: ["Big Shoulders Display", 800, 0, 1, "Public Sans", 1.24, 2.1],
-  syne: ["Syne", 800, -.03, 0, "Work Sans", .88, 1.08],
-  bagel: ["Bagel Fat One", 400, -.01, 0, "Nunito Sans", 1, 1.65],
-  news: ["Newsreader", 400, -.025, 0, "Newsreader", 1.12, 1.8],
-  zilla: ["Zilla Slab", 600, -.02, 0, "Zilla Slab", 1.06, 1.75],
-  caprasimo: ["Caprasimo", 400, -.01, 0, "Outfit", .92, 1.55],
-  schibsted: ["Schibsted Grotesk", 800, -.035, 0, "Schibsted Grotesk", .98, 1.6]
+  young: ["Young Serif", 400, -.015, 0, "Instrument Sans", .94, 1.48],
+  anton: ["Anton", 400, 0, 1, "Archivo", 1.2, 1.98],
+  gloock: ["Gloock", 400, -.01, 0, "Karla", 1, 1.62],
+  unbounded: ["Unbounded", 600, -.03, 0, "Figtree", .74, 1.27],
+  familjen: ["Familjen Grotesk", 700, -.03, 0, "Familjen Grotesk", 1.05, 1.81],
+  shoulders: ["Big Shoulders Display", 800, 0, 1, "Public Sans", 1.24, 2.12],
+  syne: ["Syne", 800, -.03, 0, "Work Sans", .88, 0.96],
+  bagel: ["Bagel Fat One", 400, -.01, 0, "Nunito Sans", 1, 1.78],
+  news: ["Newsreader", 400, -.025, 0, "Newsreader", 1.12, 1.64],
+  zilla: ["Zilla Slab", 600, -.02, 0, "Zilla Slab", 1.06, 1.74],
+  caprasimo: ["Caprasimo", 400, -.01, 0, "Outfit", .92, 1.59],
+  schibsted: ["Schibsted Grotesk", 800, -.035, 0, "Schibsted Grotesk", .98, 1.62]
 };
 const SHAPES = { square: ["Square", 0, 0], soft: ["Soft", 8, 8], round: ["Round", 24, 24], pill: ["Pill buttons", 14, 99] };
 const SPACES = { tight: ["Tight", 72, 48], roomy: ["Roomy", 104, 64], airy: ["Airy", 144, 80] };
@@ -80,7 +80,7 @@ ${stack}{.hero.split .w{grid-template-columns:1fr;gap:36px}.hero.split .pic{aspe
 .hero.cover{position:relative;padding:0;display:grid;align-items:end;min-height:700px}
 .hero.cover .pic{position:absolute;inset:0;border-radius:0}
 .hero.cover .w{position:relative;width:100%;max-width:none;margin:0}
-.hero.cover .txt{background:var(--b);max-width:min(640px,100%);padding:48px 48px 56px var(--side)}
+.hero.cover .txt{background:var(--b);max-width:min(640px,100%);padding:48px 48px calc(56px + var(--e,0px)) var(--side)}
 ${stack}{.hero.cover{display:block;min-height:0}.hero.cover .pic{position:relative;aspect-ratio:4/3}.hero.cover .txt{max-width:none;padding:36px var(--side) 48px}}`],
     poster: ["Words only", "h1 at 1.35x across the full width, no image; below a 2px rule, text left and buttons right", `
 .hero.poster h1{font-size:calc(var(--h1)*1.35)}
@@ -250,8 +250,8 @@ const slugId = f => f.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g
 const safeURL = u => /^(https?:\/\/|mailto:|tel:)/i.test(u || "") ? u : "";
 
 /* Placeholder art drawn from the page's own palette; swapped out by real photos. */
-function art(seed) {
-  const r = rng(seed), k = seed % 6, a = ["var(--soft)", "var(--pop)", "var(--ink)", "var(--bg)"], f = (n, i) => `fill="${a[i % 4]}"`;
+function art(seed, kind) {
+  const r = rng(seed), k = kind ?? seed % 12, a = ["var(--soft)", "var(--pop)", "var(--ink)", "var(--bg)"], f = (n, i) => `fill="${a[i % 4]}"`;
   let s = "";
   if (k === 0) { const y = 170 + r() * 60; s = `<path ${f(0, 0)} d="M0 0h400v400H0z"/><circle ${f(0, 1)} cx="${120 + r() * 160}" cy="${y - 30}" r="${62 + r() * 30}"/><path ${f(0, 2)} d="M0 ${y + 60}Q110 ${y - 40} 220 ${y + 50}T400 ${y}V400H0z"/><path ${f(0, 3)} d="M0 ${y + 130}Q140 ${y + 60} 260 ${y + 130}T400 ${y + 110}V400H0z"/>`; }
   if (k === 1) { s = `<path ${f(0, 1)} d="M0 0h400v400H0z"/>`; for (let i = 0; i < 4; i++) { const w = 340 - i * 84; s += `<path ${f(0, [0, 2, 3, 1][i])} d="M${200 - w / 2} 400V${60 + i * 42 + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V400z"/>`; } }
@@ -259,6 +259,12 @@ function art(seed) {
   if (k === 3) { s = `<path ${f(0, 2)} d="M0 0h400v400H0z"/><path ${f(0, 0)} d="M0 290h400v110H0z"/><ellipse ${f(0, 1)} cx="150" cy="290" rx="105" ry="22"/><path ${f(0, 3)} d="M52 232h196q-6 72-70 78h-56q-64-6-70-78z"/><path ${f(0, 1)} d="M282 310V170q0-22 16-32V96h26v42q16 10 16 32v140z"/><circle ${f(0, 1)} cx="112" cy="220" r="32"/><circle ${f(0, 0)} cx="168" cy="212" r="38"/>`; }
   if (k === 4) { s = `<path ${f(0, 3)} d="M0 0h400v400H0z"/>`; for (let i = 0; i < 5; i++) { const y = 60 + i * 70; s += `<path ${f(0, [0, 1, 2, 0, 1][i])} d="M0 ${y}C100 ${y - 60 + r() * 40} 180 ${y + 70} 400 ${y - 20 + r() * 40}V400H0z"/>`; } }
   if (k === 5) { s = `<path ${f(0, 0)} d="M0 0h400v400H0z"/><path stroke="var(--ink)" stroke-width="8" fill="none" d="M200 400C190 280 220 180 200 60"/>`; for (let i = 0; i < 6; i++) { const y = 350 - i * 50, z = i % 2 ? 1 : -1; s += `<path ${f(0, i % 3 ? 2 : 1)} d="M203 ${y}q${z * 40} ${-80} ${z * 140} ${-70}q${-z * 30} 80 ${-z * 140} 70z"/>`; } }
+  if (k === 6) { s = `<path ${f(0, 0)} d="M0 0h400v400H0z"/>`; for (let i = 0; i < 64; i++) { const x = i % 8 * 50, y = (i >> 3) * 50, h = (x + y) / 50 % 2; s += `<path ${f(0, [1, 2, 3][(i * 7 + (i >> 3)) % 3])} d="M${x + (h ? 0 : 6)} ${y + (h ? 6 : 0)}h${h ? 50 : 38}v${h ? 38 : 50}h-${h ? 50 : 38}z"/>`; } }
+  if (k === 7) { s = `<path ${f(0, 3)} d="M0 0h400v400H0z"/>`; const n = 8, cx = 200, cy = 170, q = 70 + r() * 16; s += `<path stroke="var(--ink)" stroke-width="9" fill="none" d="M200 190Q214 300 196 400"/><path ${f(0, 2)} d="M203 320q60-50 120-30q-40 56-120 40z"/>`; for (let i = 0; i < n; i++) s += `<ellipse ${f(0, i % 2)} cx="${cx}" cy="${cy - q}" rx="40" ry="66" transform="rotate(${i * 360 / n} ${cx} ${cy})"/>`; s += `<circle ${f(0, 2)} cx="${cx}" cy="${cy}" r="36"/>`; }
+  if (k === 8) { const y = 150 + r() * 14; s = `<path ${f(0, 0)} d="M0 0h400v400H0z"/><path ${f(0, 3)} d="M0 300h400v100H0z"/><path ${f(0, 2)} d="M140 ${y - 34}h72l16 34h96a22 22 0 0 1 22 22v130a22 22 0 0 1-22 22H76a22 22 0 0 1-22-22V${y + 22}a22 22 0 0 1 22-22h48z"/><path ${f(0, 1)} d="M54 ${y + 40}h292v26H54z"/><circle ${f(0, 3)} cx="200" cy="${y + 92}" r="66"/><circle ${f(0, 2)} cx="200" cy="${y + 92}" r="52"/><circle ${f(0, 0)} cx="200" cy="${y + 92}" r="26"/><circle ${f(0, 3)} cx="318" cy="${y + 22}" r="9"/>`; }
+  if (k === 9) { s = `<path ${f(0, 1)} d="M0 0h400v400H0z"/>`; for (let i = 0; i < 7; i++) { const x = i * 58, h = 110 + r() * 220; s += `<path ${f(0, [2, 0, 3][i % 3])} d="M${x} 400V${400 - h}l58 -40V400z"/>`; } }
+  if (k === 10) { s = `<path ${f(0, 0)} d="M0 0h400v400H0z"/>`; for (let j = 0; j < 4; j++) { const y = 34 + j * 96, q = 26 + r() * 18; s += `<path stroke="var(--ink)" stroke-width="5" fill="none" d="M0 ${y}Q200 ${y + q * 2} 400 ${y}"/>`; for (let i = 0; i < 7; i++) { const x = 8 + i * 57, t = (x + 22) / 400, h = y + 4 * q * t * (1 - t); s += `<path ${f(0, [1, 2, 3][(i + j) % 3])} d="M${x} ${h}h44l-22 56z"/>`; } } }
+  if (k === 11) { const x = 120 + r() * 40; s = `<path ${f(0, 0)} d="M0 0h400v400H0z"/><path ${f(0, 3)} d="M0 0h${x + 60}v300H0z"/><path ${f(0, 2)} d="M0 300h400v100H0z"/><path ${f(0, 1)} d="M${x} 300c-52-30-52-120 0-150v-26h70v26c52 30 52 120 0 150z"/><path stroke="var(--ink)" stroke-width="7" fill="none" d="M${x + 36} 126Q${x + 30} 60 ${x + 80} 28M${x + 36} 110Q${x + 20} 70 ${x - 20} 54"/><circle ${f(0, 1)} cx="${x + 86}" cy="28" r="17"/><circle ${f(0, 2)} cx="${x - 24}" cy="52" r="13"/><circle ${f(0, 0)} cx="${x + 170}" cy="270" r="30" stroke="var(--ink)" stroke-width="6"/>`; }
   return `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s.replace(/\d+\.\d+/g, n => Math.round(n))}</svg>`;
 }
 function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -268,41 +274,45 @@ function sectionHTML(d, s, o = {}) {
   const ids = o.ids || slugs(d), t = s.t, E = o.edit, k = p => E ? ` data-e="${p}"` : "";
   const el = (tag, key, cls) => t[key] ? `<${tag}${cls ? ` class="${cls}"` : ""}${k("t." + key)}>${esc(t[key])}</${tag}>` : "";
   const li = (it, i, key, tag, cls) => it[key] ? `<${tag}${cls ? ` class="${cls}"` : ""}${k(`items.${i}.${key}`)}>${esc(it[key])}</${tag}>` : "";
-  const pic = (key, seed, alt) => { const src = o.imgs?.[key]; return `<div class="pic"${E ? ` data-p="${esc(key)}"` : ""}>${src ? `<img src="${esc(o.src ? o.src(key) : src)}" alt="${esc(alt || "")}">` : art(seed)}</div>`; };
+  const pic = (key, seed, alt, flat, i = 0) => { const src = o.imgs?.[key]; return `<div class="pic${flat ? " flat" : ""}"${E ? ` data-p="${esc(key)}"` : ""}>${src ? `<img src="${esc(o.src ? o.src(key) : src)}" alt="${esc(alt || "")}">` : art(seed, s.art === undefined ? undefined : (s.art + i * 5) % 12)}</div>`; };
   const link = to => { const x = target(d, to); return x ? "#" + ids[x.id] : "#"; };
   const btn = (key, cls = "") => { if (!t[key]) return ""; const a = s.act?.[key] || {};
     const at = a.k === "form" ? `href="#${ids[s.id]}-${key}" data-open="${ids[s.id]}-${key}"` : `href="${esc(a.k === "url" ? safeURL(a.u) || "#" : a.k === "go" ? link(a.to) : "#")}"`;
     return `<a class="btn${cls}" ${at}${k("t." + key)}>${esc(t[key])}</a>`; };
   const acts = () => t.a || t.b ? `<div class="acts">${btn("a")}${btn("b", " b")}</div>` : "";
-  const seed = s.seed || 1, P = () => pic(s.id, seed, t.title || t.text), items = s.items || [];
+  const seed = s.seed || 1, P = f => pic(s.id, seed, t.title || t.text, f), items = s.items || [];
   const lis = f => items.map(f).join("\n");
   const links = () => `<nav aria-label="${s.type === "nav" ? "Main" : "Footer"}">${items.map((it, i) => `<a href="${esc(link(it.to))}"${k(`items.${i}.h`)}>${esc(it.h)}</a>`).join("")}</nav>`;
   const cyc = ["pop", "soft", "dark", "base"].filter(x => x !== s.tone);
+  const other = s.tone === "base" ? "soft" : "base";
   let h = "";
   switch (s.type) {
     case "nav": h = `<div class="w">${`<a class="brand" href="#"${k("t.brand")}>${esc(t.brand)}</a>`}${links()}${btn("a")}</div>`; break;
     case "hero": {
       const h1 = el("h1", "title"), p = el("p", "body");
-      h = s.v === "cover" ? `${P()}<div class="w"><div class="txt">${h1}${p}${acts()}</div></div>`
+      h = s.v === "cover" ? `${P(1)}<div class="w"><div class="txt">${h1}${p}${acts()}</div></div>`
         : s.v === "poster" ? `<div class="w">${h1}<div class="sub">${p}${acts()}</div></div>`
-        : s.v === "stack" ? `<div class="w"><div class="txt">${h1}<div class="sub">${p}${acts()}</div></div>${P()}</div>`
-        : `<div class="w"><div class="txt">${h1}${p}${acts()}</div>${P()}</div>`; break; }
-    case "offer": h = `<div class="w">${el("h2", "title")}<ul>${lis((it, i) => `<li${s.v === "tiles" ? ` class="${cyc[i % cyc.length]}"` : ""}>${li(it, i, "h", "h3")}${li(it, i, "p", "p", "mut")}</li>`)}</ul></div>`; break;
-    case "feature": h = `<div class="w"><div class="txt">${el("h2", "title")}${el("p", "body")}${acts()}</div>${P()}</div>`; break;
-    case "gallery": h = `<div class="w">${el("h2", "title")}<div class="g n${items.length}">${lis((it, i) => `<figure>${pic(s.id + "." + it.id, seed + i * 7 + 1, it.h)}${li(it, i, "h", "figcaption")}</figure>`)}</div></div>`; break;
-    case "prices": h = `<div class="w">${el("h2", "title")}<ul>${lis((it, i) => `<li>${li(it, i, "h", "h3")}${li(it, i, "x", "span", "x")}${li(it, i, "p", "p", "mut")}</li>`)}</ul></div>`; break;
-    case "quote": h = `<div class="w"><div>${el("blockquote", "text")}${el("p", "by", "by")}</div>${s.v === "photo" ? P() : ""}</div>`; break;
+        : s.v === "stack" ? `<div class="w"><div class="txt">${h1}<div class="sub">${p}${acts()}</div></div>${P(1)}</div>`
+        : s.v === "duo" ? `<div class="w">${P()}${pic(s.id + ".2", seed + 5, t.title)}<div class="txt">${h1}${p}${acts()}</div></div>`
+        : `<div class="w"><div class="txt">${h1}${p}${acts()}</div>${P(s.v === "strip" || s.v === "arch")}</div>`; break; }
+    case "offer": h = `<div class="w">${el("h2", "title")}<ul>${lis((it, i) => `<li${s.v === "tiles" || s.v === "bento" ? ` class="${cyc[i % cyc.length]}"` : ""}>${s.v === "pictured" || s.v === "zigzag" ? pic(s.id + "." + it.id, seed + i * 7 + 1, it.h, 0, i) : ""}${li(it, i, "h", "h3")}${li(it, i, "p", "p", "mut")}</li>`)}</ul></div>`; break;
+    case "feature": h = `<div class="w"><div class="txt">${el("h2", "title")}${el("p", "body")}${acts()}</div>${P(s.v === "bleed")}</div>`; break;
+    case "gallery": h = `<div class="w">${el("h2", "title")}<div class="g n${items.length}">${lis((it, i) => `<figure>${pic(s.id + "." + it.id, seed + i * 7 + 1, it.h, 0, i)}${li(it, i, "h", "figcaption")}</figure>`)}</div></div>`; break;
+    case "prices": h = `<div class="w">${el("h2", "title")}<ul${s.v === "receipt" ? ` class="${other}"` : ""}>${lis((it, i) => `<li>${li(it, i, "h", "h3")}${li(it, i, "x", "span", "x")}${li(it, i, "p", "p", "mut")}</li>`)}</ul></div>`; break;
+    case "quote": h = `<div class="w"><div${s.v === "note" ? ` class="${other}"` : ""}>${el("blockquote", "text")}${el("p", "by", "by")}</div>${s.v === "photo" ? P() : ""}</div>`; break;
     case "steps": h = `<div class="w">${el("h2", "title")}<ol>${lis((it, i) => `<li><div>${li(it, i, "h", "h3")}${li(it, i, "p", "p", "mut")}</div></li>`)}</ol></div>`; break;
     case "facts": h = `<div class="w"><ul>${lis((it, i) => `<li>${li(it, i, "x", "div", "x")}${li(it, i, "h", "div", "mut")}</li>`)}</ul></div>`; break;
-    case "faq": h = `<div class="w">${el("h2", "title")}<div class="g">${lis((it, i) => `<details${E || i === 0 ? " open" : ""}>${li(it, i, "h", "summary")}${li(it, i, "p", "p", "mut")}</details>`)}</div></div>`; break;
-    case "contact": h = `<div class="w"><div class="txt">${el("h2", "title")}${el("p", "body")}${acts()}</div>${s.v === "photo" ? P() : ""}<dl>${lis((it, i) => `<div>${li(it, i, "h", "dt")}${li(it, i, "p", "dd")}</div>`)}</dl></div>`; break;
-    case "cta": h = `<div class="w">${el("h2", "title")}${acts()}</div>`; break;
-    case "footer": h = `<div class="w"><div class="f">${el("p", "small")}${links()}</div>${s.v === "big" ? `<div class="name" style="--n:${Math.max(4, t.brand.length)}"${k("t.brand")}>${esc(t.brand)}</div>` : ""}</div>`; break;
+    case "faq": h = s.v === "open" ? `<div class="w">${el("h2", "title")}<div class="g">${lis((it, i) => `<div>${li(it, i, "h", "h3")}${li(it, i, "p", "p", "mut")}</div>`)}</div></div>` : `<div class="w">${el("h2", "title")}<div class="g">${lis((it, i) => `<details${E || i === 0 ? " open" : ""}>${li(it, i, "h", "summary")}${li(it, i, "p", "p", "mut")}</details>`)}</div></div>`; break;
+    case "contact": h = `<div class="w">${s.v === "card" ? `<div class="${other}">` : ""}<div class="txt">${el("h2", "title")}${el("p", "body")}${acts()}</div>${s.v === "photo" ? P() : ""}<dl>${lis((it, i) => `<div>${li(it, i, "h", "dt")}${li(it, i, "p", "dd")}</div>`)}</dl>${s.v === "card" ? "</div>" : ""}</div>`; break;
+    case "cta": h = `${s.v === "photo" ? P(1) : ""}<div class="w${s.v === "ticket" ? " " + other : ""}">${el("h2", "title")}${acts()}</div>`; break;
+    case "footer": h = s.v === "columns" || s.v === "centre" ? `<div class="w"><div class="f"><div><div class="name"${k("t.brand")}>${esc(t.brand)}</div>${s.v === "columns" ? el("p", "small") : ""}</div>${links()}${s.v === "centre" ? el("p", "small") : ""}</div></div>` : `<div class="w"><div class="f">${el("p", "small")}${links()}</div>${s.v === "big" ? `<div class="name" style="--n:${wide(t.brand, TYPES[d.type][3])}"${k("t.brand")}>${esc(t.brand)}</div>` : ""}</div>`; break;
   }
   const tag = { nav: "header", footer: "footer" }[s.type] || "section";
   const forms = ["a", "b"].filter(x => t[x] && s.act?.[x]?.k === "form").map(x => formHTML(ids[s.id] + "-" + x, t[x], s.act[x].f)).join("");
-  return `<${tag} id="${ids[s.id]}" class="${s.type} ${s.v} ${s.tone}"${E ? ` data-s="${s.id}"` : ""}>${h}${forms}</${tag}>`;
+  return `<${tag} id="${ids[s.id]}" class="${s.type} ${s.v} ${s.tone}${(s.pic || d.pic || "plain") === "plain" ? "" : " p-" + (s.pic || d.pic)}"${E ? ` data-s="${s.id}"` : ""}>${h}${forms}</${tag}>`;
 }
+/* rough width of a name in average letters, so the giant footer name fills the line in any typeface */
+const wide = (n, up) => Math.max(3.4, [...n].reduce((a, c) => a + (/[mwMW]/.test(c) ? 1.55 : /[ijl.,'I |]/.test(c) ? .52 : /[ftr]/.test(c) && !up ? .72 : /[A-Z]/.test(c) && !up ? 1.24 : 1), 0)).toFixed(2);
 const fieldsOf = f => (f || "Name, Email, Message").split(",").map(x => x.trim()).filter(Boolean).slice(0, 10);
 function formHTML(id, title, f) {
   return `<dialog id="${id}" class="base" aria-label="${esc(title)}"><form method="dialog"><h3>${esc(title)}</h3>${fieldsOf(f).map(n => { const i = id + "-" + slugId(n), l = n.toLowerCase();
@@ -314,7 +324,7 @@ function formHTML(id, title, f) {
 function tokens(d) {
   const c = d.color, ty = TYPES[d.type], sh = SHAPES[d.shape], sp = SPACES[d.space], lo = LOUDS[d.loud];
   const h = (px, min) => { const m = Math.round(px * ty[5]), n = Math.round(min * ty[5]); return `clamp(${n}px,${+(m / 12.8).toFixed(2)}vw,${m}px)`; };
-  return { "--bg": c.bg, "--soft": c.soft, "--ink": c.ink, "--pop": c.pop, "--disp": `"${ty[0]}",${/Serif|News|Glo|Zilla|Capra/.test(ty[0]) ? "serif" : "sans-serif"}`, "--body": `"${ty[4]}",${/News|Zilla/.test(ty[4]) ? "serif" : "sans-serif"}`,
+  return { "--bg": c.bg, "--soft": c.soft, "--ink": c.ink, "--pop": c.pop, "--disp": `"${ty[0]}",${/Serif|News|Glo|Zilla|Capra|Bodoni|Cormorant|Abril|Yeseva/.test(ty[0]) ? "serif" : "sans-serif"}`, "--body": `"${ty[4]}",${/News|Zilla/.test(ty[4]) ? "serif" : "sans-serif"}`,
     "--hw": ty[1], "--ht": ty[2] + "em", "--h1": h(lo[1], 44), "--h2": h(lo[2], 32), "--h3": Math.round(22 * Math.sqrt(ty[5])) + "px",
     "--r": sh[1] + "px", "--rb": sh[2] + "px", "--pad": `clamp(${sp[2]}px,${(sp[1] / 12.8).toFixed(1)}vw,${sp[1]}px)`, "--side": "max(20px,5vw)", "--max": "1200px", "--wf": ty[6] };
 }
@@ -322,12 +332,12 @@ function toneVars(c, t) {
   const b = { base: c.bg, soft: c.soft, dark: c.ink, pop: c.pop }[t], i = t === "base" || t === "soft" ? best(b, c.ink, ...(contrast(c.ink, b) < 4.5 ? [c.bg, "#000000", "#ffffff"] : [])) : best(b, ...(t === "dark" ? [c.bg] : [c.bg, c.ink]), ...(Math.max(contrast(c.bg, b), t === "dark" ? 0 : contrast(c.ink, b)) < 4.5 ? ["#000000", "#ffffff"] : []));
   let p = t === "pop" ? i : contrast(c.pop, b) >= 1.6 ? c.pop : i, o = best(p, c.bg, c.ink);
   if (contrast(o, p) < 4.5) o = best(p, "#000000", "#ffffff");
-  return { "--b": b, "--i": i, "--m": quiet(i, b), "--l": mix(b, i, .24), "--p": p, "--o": o };
+  return { "--b": b, "--i": i, "--m": quiet(i, b), "--l": mix(b, i, .24), "--k": mix(b, i, .09), "--p": p, "--o": o };
 }
 const decl = o => Object.entries(o).map(([k, v]) => k + ":" + v).join(";");
 function css(d) {
   const upper = TYPES[d.type][3];
-  const used = {}; d.sections.forEach(s => (used[s.type] ||= new Set()).add(s.v));
+  const fin = (o, k) => o?.[k]?.[2] || "", used = {}; d.sections.forEach(s => (used[s.type] ||= new Set()).add(s.v));
   const form = d.sections.some(s => ["a", "b"].some(x => s.act?.[x]?.k === "form"));
   return `*{box-sizing:border-box;margin:0}
 :root{${decl(tokens(d))}}
@@ -356,6 +366,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 dialog label{display:block;margin:16px 0 6px;font-weight:600}
 dialog input,dialog textarea{width:100%;font:inherit;color:inherit;background:none;border:1px solid var(--m);border-radius:min(var(--r),10px);padding:10px 12px}
 ` : ""}${Object.entries(used).map(([t, vs]) => (KINDS[t].css + "\n" + [...vs].map(v => KINDS[t].v[v][2]).join("\n"))).join("\n").replace(/\n{2,}/g, "\n").replace(/^\n/, "")}
+${[fin(API.EDGES, d.edge), ...[...new Set(d.sections.map(s => s.pic || d.pic))].map(k => fin(API.PICS, k)), fin(API.PAPERS, d.paper), fin(API.BTNS, d.btn)].filter(Boolean).join("\n")}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}`;
 }
 /* The canvas shows the same css; only the units and queries are pointed at the frame. */
@@ -397,9 +408,10 @@ function act(d, ids, a, key, id) { if (!a) return " -> ?"; const x = a.k === "go
 function specLines(d, imgs = {}) {
   const ids = slugs(d), T = tokens(d), L = [], ty = TYPES[d.type];
   L.push(["colour", `bg ${d.color.bg}, soft ${d.color.soft}, ink ${d.color.ink}, pop ${d.color.pop}`]);
-  [...new Set(d.sections.flatMap(s => s.v === "tiles" ? ["base", "soft", "dark", "pop"] : [s.tone]))].forEach(t => { const v = toneVars(d.color, t); L.push(["tone " + t, `fill ${v["--b"]}, text ${v["--i"]}, quiet ${v["--m"]}, line ${v["--l"]}, button ${v["--p"]} on ${v["--o"]}`]); });
+  [...new Set(d.sections.flatMap(s => s.v === "tiles" || s.v === "bento" ? ["base", "soft", "dark", "pop"] : ["receipt", "note", "card", "ticket"].includes(s.v) ? [s.tone, s.tone === "base" ? "soft" : "base"] : [s.tone]))].forEach(t => { const v = toneVars(d.color, t); L.push(["tone " + t, `fill ${v["--b"]}, text ${v["--i"]}, quiet ${v["--m"]}, line ${v["--l"]}, button ${v["--p"]} on ${v["--o"]}`]); });
   L.push(["type", `headings ${ty[0]} ${ty[1]}, ${ty[2]}em${ty[3] ? ", uppercase" : ""}, line-height 1.04; h1 ${T["--h1"]}, h2 ${T["--h2"]}, h3 ${T["--h3"]}/1.2; body ${ty[4]} 17px/1.55, button text 600`]);
   L.push(["shape", `radius ${T["--r"]}, buttons ${T["--rb"]} with .8em 1.35em padding and 2px border; section padding ${T["--pad"]} by ${T["--side"]}; content max 1200px; body text max 60ch`]);
+  const fin = [API.EDGES?.[d.edge]?.[1], API.PICS?.[d.pic]?.[1] && "pictures: " + API.PICS[d.pic][1], API.PAPERS?.[d.paper]?.[1], API.BTNS?.[d.btn]?.[1]].filter(Boolean); if (fin.length) L.push(["finish", fin.join("; ")]);
   d.sections.forEach((s, i) => {
     const t = s.t, V = KINDS[s.type].v[s.v], p = [];
     ["brand", "title", "text", "body", "by", "small"].forEach(k => { if (t[k] && !(k === "brand" && s.type === "footer" && s.v !== "big")) p.push((k === "title" ? (s.type === "hero" ? "h1 " : "h2 ") : "") + q(t[k])); });
@@ -407,9 +419,10 @@ function specLines(d, imgs = {}) {
     ["a", "b"].forEach(k => { if (t[k]) p.push(`${k === "a" ? "button" : "outline button"} ${q(t[k])}${act(d, ids, s.act?.[k])}`); });
     const names = Object.keys(imgs).filter(k => k === s.id || k.startsWith(s.id + ".")).length;
     if (names) p.push(`${names} supplied photo${names > 1 ? "s" : ""}`);
+    if (s.pic && s.pic !== d.pic) p.push("picture: " + (API.PICS?.[s.pic]?.[1] || "plain rectangle"));
     if (s.note) p.push("note: " + s.note);
     const list = p.filter(x => x[0] === "-"), rest = p.filter(x => x[0] !== "-");
-    L.push(["#" + ids[s.id], `tone ${s.tone}. ${KINDS[s.type].say ? KINDS[s.type].say + "; " : ""}${V[1]}.\n  ${rest.join("; ")}${list.length ? "\n  " + list.join("\n  ") : ""}`]);
+    L.push(["#" + ids[s.id], `tone ${s.tone}${["receipt", "note", "card", "ticket"].includes(s.v) ? `, other tone ${s.tone === "base" ? "soft" : "base"}` : ["tiles", "bento"].includes(s.v) ? `, tiles in turn ${["pop", "soft", "dark", "base"].filter(x => x !== s.tone).join(", ")}` : ""}. ${KINDS[s.type].say ? KINDS[s.type].say + "; " : ""}${V[1]}.\n  ${rest.join("; ")}${list.length ? "\n  " + list.join("\n  ") : ""}`]);
   });
   return L;
 }
@@ -524,9 +537,11 @@ function clean(d) {
     if (K.list || s.type === "nav" || s.type === "footer") o.items = (Array.isArray(s.items) ? s.items : []).slice(0, 16).map(it => { const r = { id: okId(it?.id) ? it.id : uid() }; ["h", "p", "x", "to"].forEach(k => { const v = str(it?.[k]); if (v) r[k] = v; }); return r; });
     ["a", "b"].forEach(k => { const a = s.act?.[k]; if (a && ["go", "form", "url"].includes(a.k)) o.act[k] = { k: a.k, to: str(a.to, 40), f: str(a.f), u: str(a.u) }; });
     if (str(s.note)) o.note = str(s.note);
+    if (API.PICS && Object.hasOwn(API.PICS, s.pic)) o.pic = s.pic;
+    if (Number.isInteger(s.art) && s.art >= 0 && s.art < 12) o.art = s.art;
     return o;
   });
-  return { tracework: 1, name: str(d.name, 80) || "Untitled page", color, type: has(TYPES, d.type, "young"), shape: has(SHAPES, d.shape, "soft"), space: has(SPACES, d.space, "roomy"), loud: has(LOUDS, d.loud, "clear"), sections };
+  return { tracework: 1, name: str(d.name, 80) || "Untitled page", color, type: has(TYPES, d.type, "young"), shape: has(SHAPES, d.shape, "soft"), space: has(SPACES, d.space, "roomy"), loud: has(LOUDS, d.loud, "clear"), edge: has(API.EDGES || {}, d.edge, "straight"), pic: has(API.PICS || {}, d.pic, "plain"), paper: has(API.PAPERS || {}, d.paper, "plain"), btn: has(API.BTNS || {}, d.btn, "solid"), sections };
 }
 const pick = (r, a) => a[r() * a.length | 0];
 /* A new take on the same words. Locks keep colour, type, shape or layout as they are. */
@@ -534,11 +549,11 @@ function remix(d, seed, lock = {}) {
   const r = rng(seed), n = structuredClone(d), other = (o, cur) => pick(r, Object.keys(o).filter(k => k !== cur));
   if (!lock.colour) { let k; do k = pick(r, Object.keys(PALETTES)); while (PALETTES[k][1] === d.color.bg && PALETTES[k][4] === d.color.pop); n.color = colorsOf(k); }
   if (!lock.type) { n.type = other(TYPES, d.type); n.loud = pick(r, Object.keys(LOUDS)); }
-  if (!lock.shape) { n.shape = pick(r, Object.keys(SHAPES)); n.space = pick(r, ["tight", "roomy", "roomy", "airy"]); }
+  if (!lock.shape) { n.shape = pick(r, Object.keys(SHAPES)); n.space = pick(r, ["tight", "roomy", "roomy", "airy"]); const some = (o, k, p) => { n[k] = o && r() < p ? pick(r, Object.keys(o)) : Object.keys(o || { x: 0 })[0]; }; some(API.EDGES, "edge", .55); some(API.PICS, "pic", .6); some(API.PAPERS, "paper", .3); some(API.BTNS, "btn", .5); }
   if (!lock.layout) {
     let last = "base", pop = 0, dark = 0;
     n.sections.forEach((s, i) => {
-      s.v = pick(r, Object.keys(KINDS[s.type].v)); s.seed = r() * 997 | 0;
+      s.v = pick(r, Object.keys(KINDS[s.type].v)); s.seed = r() * 997 | 0; delete s.pic; delete s.art;
       const deck = ["base", "base", "soft", "soft"]; if (pop < 1) deck.push("pop", "pop"); if (dark < 1) deck.push("dark");
       let t = s.type === "nav" ? "base" : pick(r, deck.filter(x => x !== last || x === "base")); if (s.type === "hero" && r() < .35 && !pop) t = "pop";
       if (t === "pop") pop++; if (t === "dark") dark++; s.tone = last = t;
@@ -571,5 +586,6 @@ function review(d, extra = {}) {
   if (extra.sample > 3) bad(`${extra.sample} lines are still sample copy. Your real words matter more than any style.`, null, "", ""); else good.push("The words are yours");
   return { bad: out, good };
 }
-return { PALETTES, TYPES, SHAPES, SPACES, LOUDS, TONES, KINDS, STACKS, contrast, mix, hsl, hex, rgb, lum, best, esc, slugs, target, fontURL, sectionHTML, bodyHTML, css, canvasCSS, page, prompt, delta, specLines, order, toks, measure, compare, checkScript, clean, remix, review, uid, colorsOf, fieldsOf, safeURL, toneVars };
+const API = { finish() { if (Object.keys(PALETTES).length < 20) throw Error("library missing"); }, PALETTES, TYPES, SHAPES, SPACES, LOUDS, TONES, KINDS, STACKS, contrast, mix, hsl, hex, rgb, lum, best, esc, slugs, target, fontURL, sectionHTML, bodyHTML, css, canvasCSS, page, prompt, delta, specLines, order, toks, measure, compare, checkScript, clean, remix, review, uid, colorsOf, fieldsOf, safeURL, toneVars, wide };
+return API;
 })();

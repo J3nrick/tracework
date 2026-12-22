@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tracework page designer</title>
-<meta name="claude:search" content="Tracework is a visual web page designer that runs in the browser. A person picks a starting page, edits words on the canvas, compares six design takes of the same content, sets colours, type and button behaviour, then copies a short prompt for an AI coding tool, exports finished HTML, or scores a built page against the drawing. White floating panels with navy and sky-blue accents over a live page. Also: website builder, design-to-code, layoutkit alternative, anti-generic AI design tool.">
+<meta name="claude:search" content="Tracework is a visual web page designer that runs in the browser. A person picks a starting page, edits words on the canvas, browses 28 named looks and section ideas shown on the same content, sets colours, type and button behaviour, then copies a short prompt for an AI coding tool, exports finished HTML, or scores a built page against the drawing. White floating panels with navy and sky-blue accents over a live page. Also: website builder, design-to-code, layoutkit alternative, anti-generic AI design tool.">
 <meta name="description" content="Draw a web page in your browser, hand it to an AI coding tool, then check that what was built is what you drew. Free and open source.">
 <meta property="og:title" content="Tracework">
 <meta property="og:description" content="Draw a web page in your browser, hand it to an AI coding tool, then check that what was built is what you drew.">
@@ -76,6 +76,9 @@ kbd{font:500 12px/1 inherit;font-family:inherit;color:var(--q);background:var(--
 .mini{position:relative;overflow:hidden;display:block;width:100%;border-radius:9px;box-shadow:0 0 0 1px var(--e);background:var(--p2)}.mini .sc{pointer-events:none}
 .vars{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:12px}.vars button,.pic1{display:block;padding:0;text-align:left;min-height:0;background:none!important;color:var(--q);font-weight:400}.vars .mini{height:94px;margin-bottom:6px;transition:box-shadow .15s}.vars button:hover .mini{box-shadow:0 0 0 1.5px var(--q)}
 .vars [aria-pressed=true]{color:var(--t);font-weight:500}.vars [aria-pressed=true] .mini,.vars [aria-pressed=true]:hover .mini{box-shadow:0 0 0 2px var(--p),0 0 0 4px var(--hot)}
+.idea{display:grid;grid-template-columns:112px 1fr;gap:2px 12px;padding:8px;margin:8px -8px 0;width:calc(100% + 16px);text-align:left;justify-items:start;white-space:normal;line-height:1.3;border-radius:12px}.idea .mini{grid-row:1/3;height:80px}.idea b{align-self:end;font-weight:600}.idea .q{font-weight:400;font-size:13px;align-self:start}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:34px;padding:0 11px;box-shadow:inset 0 0 0 1px var(--e);font-weight:400}.chips [aria-pressed=true]{background:var(--go);color:var(--on);box-shadow:none}
+.pals{max-height:372px;overflow:auto;scrollbar-width:thin;padding-bottom:6px}.fonts{max-height:420px;overflow:auto;scrollbar-width:thin}
 details.it{border-radius:10px;background:var(--p2);margin-top:6px;padding:0 11px}details.it summary{padding:10px 0;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;list-style-position:inside}details.it input,details.it textarea,details.it select{background:var(--p)}details.it[open]{padding-bottom:11px}
 .pals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-top:14px}.pals button{display:block;padding:0;min-height:0;text-align:left;font-size:13px;font-weight:400;background:none!important;color:var(--q);overflow:hidden;text-overflow:ellipsis}
 .sw{display:flex;align-items:flex-end;justify-content:space-between;height:60px;padding:8px 9px;border-radius:10px;box-shadow:inset 0 0 0 1px light-dark(#0000001f,#ffffff24);font-size:23px;line-height:1;margin:4px 4px 6px}.sw i{width:15px;height:15px;border-radius:50%}
@@ -93,6 +96,8 @@ dialog::backdrop{background:#04131fa6}
 .dh{position:sticky;top:0;background:var(--p);z-index:2;padding:22px 26px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.db{padding:4px 26px 28px}
 #tk{width:100vw;height:100vh;max-width:none;max-height:none;border-radius:0;background:#071a27;color:#eef7fc;color-scheme:dark}#tk .dh{background:#071a27;padding:18px 28px 14px}
 #tkg{display:grid;grid-template:repeat(2,calc((100vh - 146px)/2))/repeat(3,minmax(0,1fr));gap:22px 24px}#tkg button{padding:0;flex-direction:column;align-items:stretch;gap:10px;background:none!important;text-align:left;border-radius:12px}#tkg .mini{flex:1;border-radius:12px;box-shadow:0 0 0 1px #ffffff1f;transition:box-shadow .2s,transform .35s var(--ease)}#tkg button:hover .mini,#tkg button:focus-visible .mini{box-shadow:0 0 0 3px #5cc8f2;transform:translateY(-3px)}
+#tkg.looks{grid-template:none/repeat(auto-fill,minmax(300px,1fr));gap:30px 24px}#tkg.looks .mini{aspect-ratio:1/1.02;flex:none}#tkg .c b{font-weight:600;color:#fff}#tkg .w{color:#b9cfdd;font-weight:400;white-space:normal;margin-top:-5px}#tk .seg{background:#ffffff14}#tk .seg [aria-selected=true]{background:#ffffff26;color:#fff}
+#more[hidden]+#tkx{margin-left:auto}
 #tkg .c{display:flex;align-items:center;gap:8px;font-weight:400;color:#b9cfdd}#tkg .c kbd{margin-left:auto;background:#ffffff1a;color:inherit}#tkg .c i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px #ffffff33;margin-left:-6px}
 #stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 18px}#stg button{display:block;padding:0;text-align:left;background:none!important}#stg .mini{aspect-ratio:4/3;margin-bottom:9px;border-radius:12px;transition:box-shadow .2s,transform .35s var(--ease)}#stg button:hover .mini{box-shadow:0 0 0 3px var(--hot);transform:translateY(-2px)}
 #ho{height:min(720px,90vh);overflow:hidden}#ho[open]{display:grid;grid-template-columns:256px minmax(0,1fr)}
@@ -110,7 +115,7 @@ dialog::backdrop{background:#04131fa6}
 #off{position:fixed;left:-20000px;top:0;visibility:hidden}
 
 @media(max-width:1260px){#name{width:112px}#try span{display:none}}
-@media(max-width:1000px){#stage{right:304px}#side{width:288px;right:8px}#right{width:auto}#top{inset-inline:8px}#scroll{padding-inline:14px}#name,#find,#takes span{display:none}#takes{width:36px;padding:0}#tkg{grid-template:none/1fr 1fr}#tkg .mini{aspect-ratio:4/3;flex:none}.two{grid-template-columns:1fr}#ho{height:90vh}#ho[open]{grid-template:auto minmax(0,1fr)/1fr}#hon{padding:16px 14px 10px}#hon h2{padding-bottom:8px}#hot{grid-auto-flow:column}#hot small{display:none}#hot button{padding:10px;align-items:center}.shp{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){#stage{right:304px}#side{width:288px;right:8px}#right{width:auto}#top{inset-inline:8px}#scroll{padding-inline:14px}#name,#find,#takes span{display:none}#takes{width:36px;padding:0}#tkg,#tkg.looks{grid-template:none/1fr 1fr}#tkg .mini{aspect-ratio:4/3;flex:none}.two{grid-template-columns:1fr}#ho{height:90vh}#ho[open]{grid-template:auto minmax(0,1fr)/1fr}#hon{padding:16px 14px 10px}#hon h2{padding-bottom:8px}#hot{grid-auto-flow:column}#hot small{display:none}#hot button{padding:10px;align-items:center}.shp{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){input,select,textarea{font-size:16px}#stage{inset:0 0 46% 0}#side{inset:54% 0 0 0;width:auto;border-radius:20px 20px 0 0}#scroll{padding:70px 12px 74px}#bar{bottom:8px}#top{inset:8px 8px auto;gap:6px}#top .isle{padding:4px}#top .ic,#top .isle button{width:34px;padding:0;min-height:34px}#views [data-view=tab],#views [data-view=all],#try,#hand span,#top .bar1{display:none!important}#tkg{gap:14px 12px}#tk .dh{padding-inline:14px}.db{padding-inline:14px}#tkg .c kbd{display:none}#hob{padding:16px}#hot button{font-size:13px;gap:6px}#hot .i{display:none}.mk{margin:0 5px}}
 </style>
 </head>
@@ -119,11 +124,11 @@ dialog::backdrop{background:#04131fa6}
 <header id="top">
   <div class="isle"><span id="mark"></span><input id="name" aria-label="Page name"><button id="open" class="ic" aria-label="Pages" data-tip="Pages and saved designs"></button><i class="bar1"></i><button id="undo" class="ic" aria-label="Undo" data-tip="Undo  Ctrl Z"></button><button id="redo" class="ic" aria-label="Redo" data-tip="Redo  Ctrl Shift Z"></button></div>
   <div class="isle"><div class="row" style="gap:2px" id="views" role="group" aria-label="Screen size"></div><i class="bar1"></i><button id="try" aria-pressed="false" data-tip="Use the page like a visitor"></button></div>
-  <div class="isle" id="right"><button id="find" class="ic" aria-label="Search commands" data-tip="Search everything  Ctrl K"></button><button id="takes" aria-label="Six takes" data-tip="Six new directions, same words"></button><button id="hand" class="main" aria-label="Hand off"></button></div>
+  <div class="isle" id="right"><button id="find" class="ic" aria-label="Search commands" data-tip="Search everything  Ctrl K"></button><button id="takes" aria-label="Six takes" data-tip="28 complete looks, shown on your page"></button><button id="hand" class="main" aria-label="Hand off"></button></div>
 </header>
 <aside id="side" aria-label="Design panel"><div class="seg" id="tabs" role="tablist"></div><div id="panel"></div></aside>
 
-<dialog id="tk" aria-labelledby="tkh"><div class="dh"><h2 id="tkh">Same words, six directions</h2><div class="row wrap" id="tkl" style="margin-left:12px"></div><button class="main sp big1" id="more"></button><button class="ic" data-x aria-label="Close"></button></div><div class="db"><div id="tkg"></div></div></dialog>
+<dialog id="tk" aria-labelledby="tkh"><div class="dh"><h2 id="tkh">Same words, six directions</h2><div class="seg" id="tkm" role="tablist"></div><div class="row wrap" id="tkl" style="gap:4px"></div><button class="main sp big1" id="more"></button><button class="ic" data-x aria-label="Close" id="tkx"></button></div><div class="db"><div id="tkg"></div></div></dialog>
 
 <dialog id="st" aria-labelledby="sth"><div class="dh"><h2 id="sth">Start a page</h2><button class="line sp" id="load"></button><button class="line" id="save"></button><button class="ic" data-x aria-label="Close"></button></div><div class="db">
   <div id="ai" hidden><label for="brief"><h3>Describe it and Claude drafts the first version</h3></label><textarea id="brief" rows="2" placeholder="A two-chair barbershop in Imus. Walk-ins only, open late, ₱150 cuts." style="margin:10px 0"></textarea><div class="row"><button class="main big1" id="draft"></button><span class="q" id="aim" role="status"></span></div><h3 style="margin:28px 0 12px">Or start from a sample</h3></div>
@@ -136,6 +141,7 @@ dialog::backdrop{background:#04131fa6}
 <input type="file" id="pic" accept="image/*" hidden><input type="file" id="file" accept=".json,.html,.htm,application/json,text/html" hidden>
 <div id="toast" role="status" hidden></div><div id="tip" popover="manual"></div><div id="off" aria-hidden="true"></div>
 <script src="engine.js"></script>
+<script src="looks.js"></script>
 <script src="icons.js"></script>
 <script src="starters.js"></script>
 <script src="app.js"></script>
